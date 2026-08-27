@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-08-27",
+    "macrostructure": "Workbench",
+    "theme": "Cobalt",
+    "enrichment": "none",
+    "brief": "Market Narrative Pulse v2 spatial market map redesign"
+  },
+  {
+    "date": "2026-08-27",
     "macrostructure": "Map / Diagram",
     "theme": "Cobalt",
     "enrichment": "none",
