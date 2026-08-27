@@ -79,3 +79,75 @@ export interface GraphNodeData extends Record<string, unknown> {
 }
 
 export type MarketNode = Node<GraphNodeData>;
+
+export const replayAssetIds = ['sp500', 'nasdaq', 'gold', 'oil', 'treasury', 'vix', 'usd'] as const;
+export type ReplayAssetId = (typeof replayAssetIds)[number];
+
+export type ReplayAssetTone = 'risk' | 'defensive' | 'volatility' | 'currency';
+
+export interface ReplayAssetDefinition {
+  id: ReplayAssetId;
+  label: string;
+  shortLabel: string;
+  tone: ReplayAssetTone;
+  position: { x: number; y: number };
+  motionFactor: number;
+  description: string;
+}
+
+export interface AssetSnapshot {
+  id: ReplayAssetId;
+  value: number;
+  change: number;
+  volatility: number;
+}
+
+export type AssetSnapshotValues = Partial<Record<ReplayAssetId, Omit<AssetSnapshot, 'id'>>>;
+
+export interface MarketSnapshot {
+  date: string;
+  assets: Record<ReplayAssetId, AssetSnapshot>;
+}
+
+export type HistoricalEventType = 'market' | 'shock' | 'policy' | 'recovery';
+
+export interface HistoricalEvent {
+  id: string;
+  date: string;
+  title: string;
+  description: string;
+  type: HistoricalEventType;
+  turningPoint?: boolean;
+}
+
+export type ReplayPhaseTone = 'calm' | 'shock' | 'panic' | 'intervention' | 'recovery';
+
+export interface ReplayPhase {
+  id: string;
+  label: string;
+  tone: ReplayPhaseTone;
+  start: string;
+  end: string;
+  question: string;
+  caption: string;
+}
+
+export interface HistoricalReplay {
+  id: string;
+  title: string;
+  shortTitle: string;
+  year: number;
+  startDate: string;
+  endDate: string;
+  impact: string;
+  summary: string;
+  snapshots: MarketSnapshot[];
+  events: HistoricalEvent[];
+  phases: ReplayPhase[];
+}
+
+export interface ReplayAssetMotion {
+  translateX: number;
+  translateY: number;
+  scale: number;
+}
