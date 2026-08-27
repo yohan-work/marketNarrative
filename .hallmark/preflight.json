@@ -1,0 +1,10 @@
+{
+  "scannedAt": "2026-08-27",
+  "framework": "empty project — Vite + React + TypeScript introduced",
+  "fonts": "none detected before build",
+  "palette": "none detected before build",
+  "motion": "motion-cut — no motion library detected before build",
+  "spacing": "none detected before build",
+  "preserved": [],
+  "introduced": ["Cobalt token system", "Map / Diagram composition", "N13 command palette", "reduced motion support"]
+}
