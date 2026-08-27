@@ -1,62 +1,75 @@
-/* Hallmark · macrostructure: Workbench · tone: technical / utilitarian · anchor hue: electric cobalt · theme: Cobalt · genre: modern-minimal · nav: N3 · footer: Ft2 · enrichment: none */
+/* Hallmark · macrostructure: Narrative Workflow · tone: editorial / historical · anchor hue: vermilion · theme: Newsprint · nav: N6 · footer: Ft2 · enrichment: none */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 :root {
   color-scheme: light;
 
-  --color-paper: oklch(98.5% 0.004 250);
-  --color-paper-2: oklch(96.8% 0.008 250);
-  --color-paper-3: oklch(94.5% 0.012 250);
-  --color-ink: oklch(24% 0.02 258);
-  --color-ink-2: oklch(34% 0.018 257);
-  --color-ink-3: oklch(43% 0.016 257);
-  --color-muted: oklch(54% 0.015 257);
-  --color-quiet: oklch(66% 0.012 257);
-  --color-rule: oklch(88% 0.01 250);
-  --color-rule-2: oklch(79% 0.016 252);
-  --color-canvas-guide: oklch(91% 0.012 252);
-  --color-accent: oklch(58% 0.2 256);
-  --color-accent-ink: oklch(98% 0.004 250);
-  --color-accent-soft: oklch(91% 0.045 250);
-  --color-focus: var(--color-accent);
-  --color-graphite: oklch(22% 0.016 260);
-  --color-graphite-2: oklch(28% 0.02 260);
-  --color-graphite-text: oklch(90% 0.012 250);
-  --color-graphite-muted: oklch(70% 0.014 252);
-  --color-positive: oklch(50% 0.13 154);
-  --color-negative: oklch(53% 0.16 27);
+  --color-paper: oklch(97.4% 0.011 78);
+  --color-paper-2: oklch(94.9% 0.016 76);
+  --color-paper-3: oklch(91.8% 0.022 74);
+  --color-paper-4: oklch(88.1% 0.023 72);
+  --color-ink: oklch(22% 0.025 48);
+  --color-ink-2: oklch(33% 0.021 53);
+  --color-ink-3: oklch(45% 0.018 58);
+  --color-muted: oklch(53% 0.017 64);
+  --color-quiet: oklch(66% 0.014 70);
+  --color-rule: oklch(84% 0.021 76);
+  --color-rule-2: oklch(70% 0.022 68);
+  --color-canvas-guide: oklch(88% 0.018 75);
+  --color-accent: oklch(55% 0.18 35);
+  --color-accent-ink: oklch(98% 0.011 78);
+  --color-accent-soft: oklch(91% 0.062 55);
+  --color-focus: oklch(43% 0.16 35);
+  --color-graphite: oklch(24% 0.025 48);
+  --color-graphite-2: oklch(30% 0.023 52);
+  --color-graphite-text: oklch(94% 0.012 78);
+  --color-graphite-muted: oklch(76% 0.016 70);
+  --color-positive: oklch(47% 0.13 150);
+  --color-negative: oklch(53% 0.18 30);
   --color-warning: oklch(58% 0.13 78);
-  --color-scrim: oklch(20% 0.02 258 / 0.24);
+  --color-up: oklch(47% 0.13 150);
+  --color-down: oklch(53% 0.18 30);
+  --color-volatility: oklch(52% 0.19 32);
+  --color-defensive: oklch(44% 0.055 75);
+  --color-scrim: oklch(22% 0.025 48 / 0.28);
 
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --font-display: "Newsreader", "Iowan Old Style", "Baskerville", Georgia, serif;
+  --font-wordmark: "Newsreader", "Iowan Old Style", "Baskerville", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 
+  --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
   --space-md: 16px;
-  --space-lg: 20px;
-  --space-xl: 24px;
-  --space-2xl: 32px;
-  --space-3xl: 40px;
-  --space-4xl: 56px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 56px;
+  --space-4xl: 72px;
 
   --text-2xs: 10px;
   --text-xs: 11px;
   --text-sm: 12px;
-  --text-md: 13px;
-  --text-lg: 14px;
-  --text-xl: 16px;
-  --text-2xl: 20px;
-  --text-3xl: 24px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 25px;
+  --text-3xl: 32px;
+  --text-display: clamp(2.8rem, 6vw + 0.8rem, 5.25rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
   --dur-fast: 150ms;
   --dur-standard: 220ms;
+  --dur-short: 280ms;
   --dur-slow: 600ms;
+  --dur-replay: 420ms;
 
+  --rule-hair: 1px;
+  --rule-strong: 2px;
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -67,9 +80,55 @@
   --shadow-drawer: -18px 0 45px -30px var(--color-ink);
   --banner-height: 52px;
   --statusbar-height: 32px;
+  --stage-height: clamp(32rem, 63dvh, 48rem);
+  --z-base: 1;
+  --z-raised: 10;
   --z-sticky: 5;
   --z-sticky-nav: 10;
   --z-scrim: 20;
   --z-map-node: 21;
   --z-drawer: 30;
+  --z-tooltip: 40;
+}
+
+/* The original Pulse workspace keeps its own visual contract while both views share the shell. */
+:root {
+  --pulse-color-paper: oklch(98.5% 0.004 250);
+  --pulse-color-paper-2: oklch(96.8% 0.008 250);
+  --pulse-color-paper-3: oklch(94.5% 0.012 250);
+  --pulse-color-paper-4: oklch(92.2% 0.012 250);
+  --pulse-color-ink: oklch(24% 0.02 258);
+  --pulse-color-ink-2: oklch(34% 0.018 257);
+  --pulse-color-ink-3: oklch(43% 0.016 257);
+  --pulse-color-muted: oklch(54% 0.015 257);
+  --pulse-color-quiet: oklch(66% 0.012 257);
+  --pulse-color-rule: oklch(88% 0.01 250);
+  --pulse-color-rule-2: oklch(79% 0.016 252);
+  --pulse-color-canvas-guide: oklch(91% 0.012 252);
+  --pulse-color-accent: oklch(58% 0.2 256);
+  --pulse-color-accent-ink: oklch(98% 0.004 250);
+  --pulse-color-accent-soft: oklch(91% 0.045 250);
+  --pulse-color-focus: var(--pulse-color-accent);
+  --pulse-color-graphite: oklch(22% 0.016 260);
+  --pulse-color-graphite-2: oklch(28% 0.02 260);
+  --pulse-color-graphite-text: oklch(90% 0.012 250);
+  --pulse-color-graphite-muted: oklch(70% 0.014 252);
+  --pulse-color-positive: oklch(50% 0.13 154);
+  --pulse-color-negative: oklch(53% 0.16 27);
+  --pulse-color-warning: oklch(58% 0.13 78);
+  --pulse-color-scrim: oklch(20% 0.02 258 / 0.24);
+  --pulse-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --pulse-font-body: "Inter", system-ui, sans-serif;
+  --pulse-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --pulse-space-lg: 20px;
+  --pulse-space-xl: 24px;
+  --pulse-space-2xl: 32px;
+  --pulse-space-3xl: 40px;
+  --pulse-space-4xl: 56px;
+  --pulse-text-md: 13px;
+  --pulse-text-lg: 14px;
+  --pulse-text-xl: 16px;
+  --pulse-text-2xl: 20px;
+  --pulse-text-3xl: 24px;
+  --pulse-dur-long: 420ms;
 }
