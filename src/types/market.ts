@@ -6,6 +6,9 @@ export type NarrativeStage = (typeof narrativeStages)[number];
 export const narrativeCategories = ['AI', 'Energy', 'Healthcare', 'Finance', 'Defense'] as const;
 export type NarrativeCategory = (typeof narrativeCategories)[number];
 
+export const timeframeOptions = ['1D', '1W', '1M', '3M'] as const;
+export type Timeframe = (typeof timeframeOptions)[number];
+
 export interface NarrativeConnection {
   id: string;
   score: number;
@@ -42,6 +45,13 @@ export interface NarrativeShift {
   direction: 'up' | 'down';
   delta: number;
   explanation: string;
+  deltaByTimeframe?: Record<Timeframe, number>;
+}
+
+export interface NarrativeSnapshot {
+  strength: number;
+  momentum: number;
+  stage: NarrativeStage;
 }
 
 export type EntitySelection =
@@ -55,12 +65,15 @@ export interface GraphNodeData extends Record<string, unknown> {
   title: string;
   subtitle?: string;
   strength?: number;
+  momentum?: number;
   stage?: NarrativeStage;
   marketCap?: string;
   sector?: string;
   connectionScore?: number;
+  connectionCount?: number;
   isSelected?: boolean;
   isDimmed?: boolean;
+  isFocus?: boolean;
   onActivate?: () => void;
   onHover?: (isHovered: boolean) => void;
 }
