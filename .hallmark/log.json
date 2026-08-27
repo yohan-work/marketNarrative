@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-08-27",
+    "macrostructure": "Narrative Workflow",
+    "theme": "Newsprint",
+    "enrichment": "none",
+    "brief": "Market Time Machine historical replay added as a menu-accessible view while preserving Market Narrative Pulse"
+  },
+  {
+    "date": "2026-08-27",
     "macrostructure": "Workbench",
     "theme": "Cobalt",
     "enrichment": "none",
