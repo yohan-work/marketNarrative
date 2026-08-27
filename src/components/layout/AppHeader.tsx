@@ -13,20 +13,20 @@ export function AppHeader({ onOpenSearch, onOpenInspector }: AppHeaderProps) {
           <span />
         </span>
         <span className="brand-copy">
-          <strong>MARKET NARRATIVE</strong>
-          <small>Research Workspace</small>
+          <strong>MARKET NARRATIVE <span className="brand-pulse">PULSE</span></strong>
+          <small>Narrative intelligence across public markets</small>
         </span>
       </div>
 
-      <button className="search-pill" type="button" onClick={onOpenSearch} aria-label="Search company or narrative">
+      <button className="search-pill" type="button" onClick={onOpenSearch} aria-label="Search the market map">
         <span className="search-glyph" aria-hidden="true" />
-        <span className="search-placeholder">Search company or narrative</span>
+        <span className="search-placeholder">Search the market map</span>
         <span className="search-shortcut"><kbd>⌘</kbd><kbd>K</kbd></span>
       </button>
 
       <div className="topbar-meta">
-        <span className="updated-at">Updated Aug 27, 2026</span>
-        <span className="dataset-status"><span className="status-dot" aria-hidden="true" />Sample Dataset</span>
+        <span className="updated-at">Snapshot Aug 27, 2026</span>
+        <span className="dataset-status"><span className="status-dot" aria-hidden="true" />Mock signal</span>
         <button className="mobile-inspector-trigger" type="button" onClick={onOpenInspector} aria-label="Open detail inspector">
           <span className="inspector-glyph" aria-hidden="true" />
           <span>Details</span>
@@ -35,4 +35,3 @@ export function AppHeader({ onOpenSearch, onOpenInspector }: AppHeaderProps) {
     </header>
   );
 }
-

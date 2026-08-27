@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ReactFlow, ReactFlowProvider, useReactFlow, type NodeMouseHandler } from '@xyflow/react';
-import type { Company, EntitySelection, Narrative } from '../../types/market';
+import type { Company, EntitySelection, Narrative, NarrativeStage, NarrativeShift, Timeframe } from '../../types/market';
 import { buildGraph } from '../../utils/graphLayout';
 import { ChangesPanel } from '../changes/ChangesPanel';
+import { TimelineControls } from '../timeline/TimelineControls';
 import { CompanyNode } from './CompanyNode';
 import { NarrativeNode } from './NarrativeNode';
 import { SecondaryNarrativeNode } from './SecondaryNarrativeNode';
@@ -13,77 +14,64 @@ const nodeTypes = {
   secondaryNarrative: SecondaryNarrativeNode,
 };
 
-const stageOrder: Narrative['stage'][] = ['Emerging', 'Growing', 'Consensus', 'Crowded', 'Fading'];
+const stageOrder: NarrativeStage[] = ['Emerging', 'Growing', 'Consensus', 'Crowded', 'Fading'];
 
 interface NarrativeGraphProps {
-  activeNarrative: Narrative;
+  narratives: Narrative[];
+  activeNarrativeId: string | null;
   narrativesById: Map<string, Narrative>;
   companiesByTicker: Map<string, Company>;
-  selectedEntity: EntitySelection;
+  selectedEntity: EntitySelection | null;
+  timeframe: Timeframe;
+  onTimeframeChange: (timeframe: Timeframe) => void;
   onSelectNarrative: (id: string) => void;
   onSelectCompany: (ticker: string) => void;
-  shifts: import('../../types/market').NarrativeShift[];
+  shifts: NarrativeShift[];
   isChangesOpen: boolean;
   onToggleChanges: () => void;
-}
-
-function MomentumStrip({ narrative }: { narrative: Narrative }) {
-  const currentIndex = stageOrder.indexOf(narrative.stage);
-  return (
-    <div className="momentum-strip" aria-label={`Narrative momentum stage: ${narrative.stage}`}>
-      <div className="momentum-title">
-        <span className="eyebrow">Narrative momentum</span>
-        <strong>{narrative.name}</strong>
-      </div>
-      <div className="momentum-stages">
-        {stageOrder.map((stage, index) => (
-          <span className={`momentum-stage ${index === currentIndex ? 'is-current' : ''} ${index < currentIndex ? 'is-past' : ''}`} key={stage}>
-            <span className="momentum-dot" aria-hidden="true" />
-            <span>{stage}</span>
-          </span>
-        ))}
-      </div>
-      <span className={`momentum-delta ${narrative.momentum >= 0 ? 'is-positive' : 'is-negative'}`}>
-        {narrative.momentum >= 0 ? '+' : ''}{narrative.momentum} <small>momentum</small>
-      </span>
-    </div>
-  );
+  onResetMap: () => void;
 }
 
 interface GraphCanvasProps extends NarrativeGraphProps {}
 
 function GraphCanvas({
-  activeNarrative,
+  narratives,
+  activeNarrativeId,
   narrativesById,
   companiesByTicker,
   selectedEntity,
+  timeframe,
+  onTimeframeChange,
   onSelectNarrative,
   onSelectCompany,
   shifts,
   isChangesOpen,
   onToggleChanges,
+  onResetMap,
 }: GraphCanvasProps) {
   const { fitView, zoomIn, zoomOut } = useReactFlow();
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const graph = useMemo(() => buildGraph({
-    activeNarrative,
+    narratives,
+    activeNarrativeId,
     narrativesById,
     companiesByTicker,
     selectedEntity,
+    timeframe,
     hoveredNodeId,
     onSelectNarrative,
     onSelectCompany,
     onHoverNode: setHoveredNodeId,
     onClearHover: () => setHoveredNodeId(null),
-  }), [activeNarrative, narrativesById, companiesByTicker, selectedEntity, hoveredNodeId, onSelectNarrative, onSelectCompany]);
+  }), [narratives, activeNarrativeId, narrativesById, companiesByTicker, selectedEntity, timeframe, hoveredNodeId, onSelectNarrative, onSelectCompany]);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      fitView({ padding: 0.2, duration: 240, maxZoom: 1.12 });
+      fitView({ padding: 0.16, duration: 360, maxZoom: 1.05 });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [activeNarrative.id, fitView]);
+  }, [activeNarrativeId, selectedEntity?.type, selectedEntity?.id, timeframe, fitView]);
 
   const handleNodeClick: NodeMouseHandler = (_, node) => {
     if (node.id.startsWith('company:')) {
@@ -97,32 +85,39 @@ function GraphCanvas({
     <section className="canvas-panel" aria-label="Narrative graph">
       <div className="canvas-heading-row">
         <div className="canvas-heading">
-          <span className="eyebrow">Spatial view / 01</span>
-          <h2>Market graph</h2>
-          <p>{activeNarrative.name} at the center · {activeNarrative.companies.length} connected companies</p>
+          <span className="eyebrow">The market map</span>
+          <h1>Market Narrative Pulse</h1>
+          <p>{selectedEntity ? 'Focused signal · connected relationships are emphasized' : 'Narrative intelligence across public markets'}</p>
         </div>
         <div className="canvas-actions">
+          <button className="overview-trigger" type="button" onClick={onResetMap} disabled={!selectedEntity}>
+            <span aria-hidden="true">↺</span> Overview
+          </button>
           <button className={`changes-trigger ${isChangesOpen ? 'is-active' : ''}`} type="button" onClick={onToggleChanges} aria-expanded={isChangesOpen} aria-controls="changes-title">
             <span className="changes-icon" aria-hidden="true">↕</span>
-            <span>What Changed</span>
+            <span>What is moving the market?</span>
             <kbd>W</kbd>
           </button>
           <div className="graph-zoom-tools" role="group" aria-label="Graph controls">
             <button type="button" className="canvas-tool" onClick={() => zoomOut()} aria-label="Zoom out">−</button>
-            <button type="button" className="canvas-tool canvas-tool-fit" onClick={() => fitView({ padding: 0.2, duration: 240, maxZoom: 1.12 })} aria-label="Fit graph to view">Fit</button>
+            <button type="button" className="canvas-tool canvas-tool-fit" onClick={() => fitView({ padding: 0.16, duration: 360, maxZoom: 1.05 })} aria-label="Fit graph to view">Fit</button>
             <button type="button" className="canvas-tool" onClick={() => zoomIn()} aria-label="Zoom in">+</button>
           </div>
         </div>
-        {isChangesOpen && <ChangesPanel shifts={shifts} narrativesById={narrativesById} onSelect={onSelectNarrative} />}
       </div>
 
-      <MomentumStrip narrative={activeNarrative} />
+      <div className="map-meta-row">
+        <div className="map-status"><span className="live-marker" aria-hidden="true" /> <span>Live research surface</span><span className="map-status-detail">{narratives.length} narratives · {timeframe} snapshot</span></div>
+        <div className="graph-legend" aria-label="Graph legend">
+          <span><i className="legend-swatch legend-narrative" />Narrative signal</span>
+          <span><i className="legend-swatch legend-company" />Connected company</span>
+          <span><i className="legend-swatch legend-related" />Relationship</span>
+        </div>
+      </div>
 
       <div className="graph-stage">
-        <div className="graph-legend" aria-label="Graph legend">
-          <span><i className="legend-swatch legend-narrative" />Active narrative</span>
-          <span><i className="legend-swatch legend-company" />Company</span>
-          <span><i className="legend-swatch legend-related" />Related narrative</span>
+        <div className="stage-axis" aria-label="Narrative lifecycle stages">
+          {stageOrder.map((stage) => <span key={stage}>{stage}</span>)}
         </div>
         <ReactFlow
           nodes={graph.nodes}
@@ -136,14 +131,18 @@ function GraphCanvas({
           panOnScroll
           zoomOnScroll
           zoomOnPinch
-          minZoom={0.45}
-          maxZoom={1.55}
+          minZoom={0.16}
+          maxZoom={1.35}
           fitView
-          defaultEdgeOptions={{ type: 'smoothstep' }}
+          defaultEdgeOptions={{ type: 'default' }}
+          onPaneClick={() => setHoveredNodeId(null)}
           aria-label="Interactive narrative relationship graph"
         />
-        <div className="graph-hint"><span className="pan-hint-icon" aria-hidden="true">✣</span> Drag canvas to explore · scroll to zoom</div>
+        <div className="graph-hint"><span className="pan-hint-icon" aria-hidden="true">✣</span> Stage position · drag to explore · scroll to zoom</div>
       </div>
+
+      <TimelineControls timeframe={timeframe} onChange={onTimeframeChange} />
+      {isChangesOpen && <ChangesPanel shifts={shifts} narrativesById={narrativesById} timeframe={timeframe} onSelect={onSelectNarrative} />}
     </section>
   );
 }

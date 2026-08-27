@@ -6,39 +6,45 @@ import { NarrativeExplorer } from './components/narrative/NarrativeExplorer';
 import { NarrativeGraph } from './components/graph/NarrativeGraph';
 import { Inspector } from './components/inspector/Inspector';
 import { CommandPalette } from './components/search/CommandPalette';
-import type { EntitySelection, NarrativeCategory } from './types/market';
+import type { EntitySelection, NarrativeCategory, Timeframe } from './types/market';
 
-const initialNarrativeId = 'ai-infrastructure';
+const initialTimeframe: Timeframe = '1W';
 
 export default function App() {
-  const [activeNarrativeId, setActiveNarrativeId] = useState(initialNarrativeId);
-  const [selectedEntity, setSelectedEntity] = useState<EntitySelection>({ type: 'narrative', id: initialNarrativeId });
+  const [activeNarrativeId, setActiveNarrativeId] = useState<string | null>(null);
+  const [selectedEntity, setSelectedEntity] = useState<EntitySelection | null>(null);
   const [activeFilter, setActiveFilter] = useState<'All' | NarrativeCategory>('All');
+  const [timeframe, setTimeframe] = useState<Timeframe>(initialTimeframe);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isChangesOpen, setIsChangesOpen] = useState(false);
+  const [isChangesOpen, setIsChangesOpen] = useState(true);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
+  const [isExplorerOpen, setIsExplorerOpen] = useState(true);
 
-  const activeNarrative = narrativeById.get(activeNarrativeId) ?? narratives[0];
+  const activeNarrative = activeNarrativeId ? narrativeById.get(activeNarrativeId) ?? null : null;
 
   const selectNarrative = useCallback((id: string) => {
     if (!narrativeById.has(id)) return;
     setActiveNarrativeId(id);
     setSelectedEntity({ type: 'narrative', id });
-    setIsChangesOpen(false);
     setIsInspectorOpen(true);
   }, []);
 
   const selectCompany = useCallback((ticker: string) => {
     const company = companyByTicker.get(ticker);
     if (!company) return;
-    if (!activeNarrative.companies.includes(ticker)) {
-      const firstConnection = company.narratives[0];
-      if (firstConnection && narrativeById.has(firstConnection.id)) setActiveNarrativeId(firstConnection.id);
-    }
+    const firstConnection = company.narratives.find((connection) => narrativeById.has(connection.id));
+    setActiveNarrativeId((currentId) => currentId && company.narratives.some((connection) => connection.id === currentId)
+      ? currentId
+      : firstConnection?.id ?? null);
     setSelectedEntity({ type: 'company', id: ticker });
-    setIsChangesOpen(false);
     setIsInspectorOpen(true);
-  }, [activeNarrative.companies]);
+  }, []);
+
+  const resetMap = useCallback(() => {
+    setActiveNarrativeId(null);
+    setSelectedEntity(null);
+    setIsInspectorOpen(false);
+  }, []);
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -52,13 +58,16 @@ export default function App() {
       if (!isTyping && event.key.toLowerCase() === 'w') {
         setIsChangesOpen((isOpen) => !isOpen);
       }
+      if (!isTyping && event.key.toLowerCase() === 'b') {
+        setIsExplorerOpen((isOpen) => !isOpen);
+      }
     }
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
 
   const selectedEntityNarrative = useMemo(() => (
-    selectedEntity.type === 'narrative' ? narrativeById.get(selectedEntity.id) ?? activeNarrative : activeNarrative
+    selectedEntity?.type === 'narrative' ? narrativeById.get(selectedEntity.id) ?? activeNarrative : activeNarrative
   ), [activeNarrative, selectedEntity]);
 
   return (
@@ -68,23 +77,30 @@ export default function App() {
       <div className="workspace">
         <NarrativeExplorer
           narratives={narratives}
-          selectedNarrativeId={activeNarrativeId}
+          selectedNarrativeId={selectedEntity?.type === 'narrative' ? selectedEntity.id : null}
           activeFilter={activeFilter}
+          timeframe={timeframe}
+          isOpen={isExplorerOpen}
           onFilterChange={setActiveFilter}
           onSelect={selectNarrative}
+          onToggle={() => setIsExplorerOpen((isOpen) => !isOpen)}
         />
 
         <main className="main-canvas">
           <NarrativeGraph
-            activeNarrative={activeNarrative}
+            narratives={narratives}
+            activeNarrativeId={activeNarrativeId}
             narrativesById={narrativeById}
             companiesByTicker={companyByTicker}
             selectedEntity={selectedEntity}
+            timeframe={timeframe}
+            onTimeframeChange={setTimeframe}
             onSelectNarrative={selectNarrative}
             onSelectCompany={selectCompany}
             shifts={narrativeShifts}
             isChangesOpen={isChangesOpen}
             onToggleChanges={() => setIsChangesOpen((isOpen) => !isOpen)}
+            onResetMap={resetMap}
           />
         </main>
 
@@ -94,13 +110,14 @@ export default function App() {
           narrativesById={narrativeById}
           companiesByTicker={companyByTicker}
           isOpen={isInspectorOpen}
+          timeframe={timeframe}
           onClose={() => setIsInspectorOpen(false)}
           onSelectNarrative={selectNarrative}
           onSelectCompany={selectCompany}
         />
       </div>
 
-      <StatusBar narrativeCount={narratives.length} companyCount={companies.length} />
+      <StatusBar narrativeCount={narratives.length} companyCount={companies.length} timeframe={timeframe} />
 
       {isInspectorOpen && <button className="inspector-scrim" type="button" aria-label="Close detail inspector" onClick={() => setIsInspectorOpen(false)} />}
 
