@@ -1,0 +1,72 @@
+/* Hallmark · macrostructure: Map / Diagram · tone: technical / utilitarian · anchor hue: electric cobalt · theme: Cobalt · genre: modern-minimal · nav: N13 · footer: Ft4 · enrichment: none */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+:root {
+  color-scheme: light;
+
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.8% 0.008 250);
+  --color-paper-3: oklch(94.5% 0.012 250);
+  --color-ink: oklch(24% 0.02 258);
+  --color-ink-2: oklch(34% 0.018 257);
+  --color-ink-3: oklch(43% 0.016 257);
+  --color-muted: oklch(54% 0.015 257);
+  --color-quiet: oklch(66% 0.012 257);
+  --color-rule: oklch(88% 0.01 250);
+  --color-rule-2: oklch(79% 0.016 252);
+  --color-accent: oklch(58% 0.2 256);
+  --color-accent-ink: oklch(98% 0.004 250);
+  --color-accent-soft: oklch(91% 0.045 250);
+  --color-focus: var(--color-accent);
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(28% 0.02 260);
+  --color-graphite-text: oklch(90% 0.012 250);
+  --color-graphite-muted: oklch(70% 0.014 252);
+  --color-positive: oklch(50% 0.13 154);
+  --color-negative: oklch(53% 0.16 27);
+  --color-warning: oklch(58% 0.13 78);
+  --color-scrim: oklch(20% 0.02 258 / 0.24);
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 14px;
+  --text-xl: 16px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-standard: 220ms;
+  --dur-slow: 600ms;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-round: 999px;
+
+  --shadow-popover: 0 14px 38px -24px var(--color-ink);
+  --shadow-drawer: -18px 0 45px -30px var(--color-ink);
+  --banner-height: 56px;
+  --statusbar-height: 28px;
+  --z-sticky: 5;
+  --z-sticky-nav: 10;
+  --z-scrim: 20;
+  --z-drawer: 30;
+}
